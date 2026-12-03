@@ -394,6 +394,7 @@ const PROJECTS = {
       },
     ],
   },
+
   habitMate: {
     image: "assets/habitmate.jpg",
     type: "FULL-STACK WEB APPLICATION · 2026",
