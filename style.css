@@ -142,20 +142,6 @@ img {
   font-size: 10px;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 900px) {
   .section-shell {
     width: min(100% - 56px, 720px);
@@ -209,8 +195,6 @@ img {
   font-weight: 700;
   letter-spacing: 0.14em;
 }
-
-
 
 .nav {
   display: flex;
@@ -594,10 +578,6 @@ img {
   transform: translateY(-3px);
 }
 
-
-
-
-
 .hero-name {
   margin: 0;
 
@@ -852,7 +832,7 @@ img {
 
 @media (max-width: 900px) {
   .about-grid,
-.skills-layout {
+  .skills-layout {
     grid-template-columns: 1fr;
     gap: 35px;
   }
@@ -1021,8 +1001,6 @@ img {
   padding: 1px 2px;
 }
 
-
-
 /* ScentifyMath — screenshot */
 .project-thumbnail {
   position: absolute;
@@ -1041,53 +1019,6 @@ img {
   pointer-events: none;
 }
 
-/* LaporPak — report form mockup */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Desa Leuwimalang — landscape illustration */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* SuxesStories — typographic poster */
-
-
-
-
-
-
-
-
-
-
 /* 7.5 Pagination ( < 1 2 > ) */
 .carousel-nav {
   display: flex;
@@ -1096,6 +1027,10 @@ img {
   gap: 8px;
   margin-top: 32px;
   font-family: var(--mono);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
 }
 
 .carousel-nav[hidden] {
@@ -1114,6 +1049,7 @@ img {
   font-size: 13px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
+  flex-shrink: 0;
 }
 
 .carousel-nav button:hover:not(:disabled) {
@@ -1137,6 +1073,53 @@ img {
   outline-offset: 2px;
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+  .carousel-nav {
+    gap: 7px;
+    margin-top: 24px;
+    padding: 0 12px;
+  }
+
+  .carousel-nav button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .carousel-nav {
+    gap: 6px;
+    margin-top: 20px;
+    padding: 0 8px;
+  }
+
+  .carousel-nav button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+  .carousel-nav {
+    gap: 4px;
+    margin-top: 18px;
+  }
+
+  .carousel-nav button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+}
 /* 7.6 Modal — tanpa visual */
 .project-modal {
   width: min(900px, calc(100% - 28px));
@@ -1420,10 +1403,6 @@ img {
     font-size: 12px;
   }
 
-  
-
-  
-
   .project-modal {
     width: calc(100% - 24px);
   }
@@ -1680,9 +1659,7 @@ img {
 .credential-list > li {
   opacity: 1;
   transform: translateY(0);
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 /* Hide additional certificates */
@@ -2012,9 +1989,9 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .credential-trigger,
-.credential-trigger p,
-.credential-arrow,
-.certificate-close {
+  .credential-trigger p,
+  .credential-arrow,
+  .certificate-close {
     transition: none;
   }
 
@@ -2035,7 +2012,6 @@ img {
   background: var(--pink);
   color: var(--ink);
 }
-
 
 .contact-inner .mini-label {
   color: rgba(12, 15, 10, 0.7);
@@ -2180,8 +2156,8 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   *,
-*::before,
-*::after {
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
