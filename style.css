@@ -1023,12 +1023,12 @@ img {
 .carousel-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 32px;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
   font-family: var(--mono);
-  width: 100%;
-  max-width: 100%;
+  width: auto;
+  flex: 0 0 auto;
   box-sizing: border-box;
   flex-wrap: wrap;
 }
@@ -1038,15 +1038,15 @@ img {
 }
 
 .carousel-nav button {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 12px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: transparent;
   color: var(--paper);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
   flex-shrink: 0;
@@ -1073,12 +1073,28 @@ img {
   outline-offset: 2px;
 }
 
-/* Tablet */
-@media (max-width: 768px) {
+/* Large desktop */
+@media (min-width: 1400px) {
+  .carousel-nav button {
+    min-width: 50px;
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+/* Tablet & di bawahnya: nav pindah ke bawah judul, di tengah */
+@media (max-width: 900px) {
+  .work-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .carousel-nav {
-    gap: 7px;
+    width: 100%;
+    justify-content: center;
     margin-top: 24px;
     padding: 0 12px;
+    gap: 7px;
   }
 
   .carousel-nav button {
@@ -1106,7 +1122,7 @@ img {
   }
 }
 
-/* Small Mobile */
+/* Small mobile */
 @media (max-width: 360px) {
   .carousel-nav {
     gap: 4px;
@@ -1120,6 +1136,7 @@ img {
     font-size: 10px;
   }
 }
+
 /* 7.6 Modal — tanpa visual */
 .project-modal {
   width: min(900px, calc(100% - 28px));
