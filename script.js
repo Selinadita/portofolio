@@ -82,6 +82,7 @@ function initMobileNav() {
   });
 }
 
+
 function initProjectCarousel() {
   const track = document.getElementById("projectGrid");
   const pagination = document.getElementById("carouselNav");
@@ -90,13 +91,17 @@ function initProjectCarousel() {
   const cardCount = track.querySelectorAll(".project-card").length;
   let pageCount = 1;
   let currentPage = 0;
+  let isScrollQueued = false;
+
+  const MAX_VISIBLE_PAGES = 5;
+
   let prevButton;
   let nextButton;
   let pageButtons = [];
-  let isScrollQueued = false;
 
   const getCardsPerView = () =>
     parseInt(getComputedStyle(track).getPropertyValue("--per-view"), 10) || 1;
+
   const getGap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
   const getPageWidth = () => track.clientWidth + getGap();
   const getMaxScroll = () => track.scrollWidth - track.clientWidth;
@@ -133,35 +138,71 @@ function initProjectCarousel() {
   function updatePagination() {
     currentPage = readCurrentPage();
 
-    pageButtons.forEach((button, index) => {
-      const isActive = index === currentPage;
-      button.classList.toggle("is-active", isActive);
+    // Tentukan rentang maksimal 5 halaman
+    let startPage = Math.max(
+      0,
+      currentPage - Math.floor(MAX_VISIBLE_PAGES / 2)
+    );
 
-      if (isActive) button.setAttribute("aria-current", "page");
-      else button.removeAttribute("aria-current");
+    let endPage = Math.min(
+      pageCount,
+      startPage + MAX_VISIBLE_PAGES
+    );
+
+    startPage = Math.max(0, endPage - MAX_VISIBLE_PAGES);
+
+    // Perbarui tombol nomor halaman
+    const visiblePages = [];
+
+    for (let i = startPage; i < endPage; i++) {
+      visiblePages.push(i);
+    }
+
+    pageButtons = visiblePages.map((page) => {
+      const button = createPaginationButton(
+        `Page ${page + 1}`,
+        String(page + 1),
+        () => goToPage(page)
+      );
+
+      if (page === currentPage) {
+        button.classList.add("is-active");
+        button.setAttribute("aria-current", "page");
+      }
+
+      return button;
     });
 
     prevButton.disabled = currentPage === 0;
     nextButton.disabled = currentPage === pageCount - 1;
+
+    pagination.replaceChildren(
+      prevButton,
+      ...pageButtons,
+      nextButton
+    );
   }
 
   function buildPagination() {
-    pageCount = Math.max(1, Math.ceil(cardCount / getCardsPerView()));
-    pagination.hidden = pageCount <= 1;
-
-    prevButton = createPaginationButton("Previous projects", "←", () => {
-      goToPage(currentPage - 1);
-    });
-    nextButton = createPaginationButton("Next projects", "→", () => {
-      goToPage(currentPage + 1);
-    });
-    pageButtons = Array.from({ length: pageCount }, (_, index) =>
-      createPaginationButton(`Page ${index + 1}`, String(index + 1), () => {
-        goToPage(index);
-      }),
+    pageCount = Math.max(
+      1,
+      Math.ceil(cardCount / getCardsPerView())
     );
 
-    pagination.replaceChildren(prevButton, ...pageButtons, nextButton);
+    pagination.hidden = pageCount <= 1;
+
+    prevButton = createPaginationButton(
+      "Previous projects",
+      "←",
+      () => goToPage(currentPage - 1)
+    );
+
+    nextButton = createPaginationButton(
+      "Next projects",
+      "→",
+      () => goToPage(currentPage + 1)
+    );
+
     updatePagination();
   }
 
@@ -169,6 +210,7 @@ function initProjectCarousel() {
     "scroll",
     () => {
       if (isScrollQueued) return;
+
       isScrollQueued = true;
 
       requestAnimationFrame(() => {
@@ -176,12 +218,14 @@ function initProjectCarousel() {
         updatePagination();
       });
     },
-    { passive: true },
+    { passive: true }
   );
 
   window.addEventListener("resize", buildPagination);
+
   buildPagination();
 }
+
 
 function initProjectModal() {
   const track = document.getElementById("projectGrid");
